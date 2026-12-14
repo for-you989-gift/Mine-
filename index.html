@@ -1,1 +1,196 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanha's Little World ♡</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:linear-gradient(135deg,#ffe0ed,#f8c9e5,#eadcff);
+ font-family:Georgia,serif;color:#98466e;
+}
+header{text-align:center;padding:35px 12px 20px}
+h1{color:#bd5790;font-size:29px;font-style:italic}
+header p{font-size:14px;color:#a45b80}
+
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:19px;padding:15px;
+ max-width:600px;margin:auto;
+}
+.photo{
+ background:#fffafd;padding:9px 9px 16px;
+ box-shadow:0 8px 22px #b76b9850;
+ cursor:pointer;animation:float 3s ease-in-out infinite;
+}
+.photo:nth-child(odd){transform:rotate(-2deg)}
+.photo:nth-child(even){transform:rotate(2deg);animation-delay:1s}
+.photo img{width:100%;height:175px;object-fit:cover;display:block}
+.photo p{text-align:center;margin:12px 0 0;font-size:17px;color:#bd6591;font-style:italic}
+@keyframes float{50%{translate:0 -8px}}
+
+.overlay{
+ position:fixed;inset:0;background:#31172bcc;
+ display:none;justify-content:center;align-items:center;
+ padding:16px;z-index:10;
+}
+.overlay.show{display:flex}
+.paper{
+ width:100%;max-width:410px;min-height:430px;
+ max-height:85vh;overflow:auto;
+ background:linear-gradient(145deg,#fff9fc,#ffe4f0);
+ border:2px solid white;border-radius:16px;
+ padding:30px 22px;
+ box-shadow:0 0 35px #ff9acb80;
+ animation:open .6s ease;
+}
+@keyframes open{
+ from{transform:scale(.5) rotate(-5deg);opacity:0}
+ to{transform:scale(1);opacity:1}
+}
+.paper h2{text-align:center;color:#c15b8e;font-style:italic}
+.letter{
+ font-family:serif;font-size:19px;line-height:2;
+ color:#91466b;white-space:pre-wrap;min-height:220px;
+}
+.cursor{
+ display:inline-block;width:2px;height:20px;
+ background:#c54d86;animation:blink .6s infinite;
+ vertical-align:middle;
+}
+@keyframes blink{50%{opacity:0}}
+.signature{text-align:right;color:#c45a91;font-style:italic}
+.heart{text-align:center;font-size:30px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.3)}}
+.close{
+ display:block;margin:15px auto;
+ background:#e78bb7;color:white;border:0;
+ padding:10px 25px;border-radius:25px;font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>♡ Tanha's Little World ♡</h1>
+<p>ছয়টি ছবি, ছয়টি ছোট্ট চিঠি... 🦋</p>
+</header>
+
+<div class="gallery">
+
+<div class="photo" onclick="openLetter(0)">
+<img src="images/1.jpg">
+<p>♡ Her Eyes ♡</p>
+</div>
+
+<div class="photo" onclick="openLetter(1)">
+<img src="images/2.jpg">
+<p>♡ Little Smile ♡</p>
+</div>
+
+<div class="photo" onclick="openLetter(2)">
+<img src="images/3.jpg">
+<p>♡ Pink Memories ♡</p>
+</div>
+
+<div class="photo" onclick="openLetter(3)">
+<img src="images/4.jpg">
+<p>♡ Soft Moments ♡</p>
+</div>
+
+<div class="photo" onclick="openLetter(4)">
+<img src="images/5.jpg">
+<p>♡ Sweet Look ♡</p>
+</div>
+
+<div class="photo" onclick="openLetter(5)">
+<img src="images/6.jpg">
+<p>♡ Sweet Moment ♡</p>
+</div>
+
+</div>
+
+<div class="overlay" id="overlay">
+<div class="paper">
+<h2>♡ প্রিয় তানহা ♡</h2>
+<div class="letter">
+<span id="writing"></span><span class="cursor"></span>
+</div>
+<div class="heart">♡</div>
+<div class="signature">— Alvee</div>
+<button class="close" onclick="closeLetter()">বন্ধ করো ×</button>
+</div>
+</div>
+
+<script>
+const letters=[
+
+`জানো, কিছু চোখের দিকে তাকালে মনে হয়,
+হাজারটা না বলা গল্প লুকিয়ে আছে।
+তোমার এই চোখ দুটোও যেন তেমনই
+এক নীরব গল্পের বই। ♡`,
+
+`এই লুকানো হাসিটা বড্ড মিষ্টি!
+মুখটা আড়াল করলেও ছবিটার মায়া
+কিন্তু লুকাতে পারোনি।
+কিছু মুহূর্ত এমনিই সুন্দর হয়ে থাকে। ♡`,
+
+`গোলাপি রঙের এই ছবিটায় যেন
+একটুকরো বসন্ত লুকিয়ে আছে।
+মেহেদি রাঙা হাত আর মিষ্টি সাজ—
+ছবিটাকে করেছে আরও রঙিন। ♡`,
+
+`সব সৌন্দর্য সাজগোজে থাকে না।
+কখনো একটুখানি সরলতা,
+শান্ত একটা চাহনি আর স্বাভাবিক
+একটা মুহূর্তই সুন্দর হয়ে ওঠে। ♡`,
+
+`আবার সেই লুকানো হাসি!
+কিছু ছবি শুধু দেখার জন্য নয়,
+একটু থেমে মুগ্ধ হওয়ার জন্যও হয়।
+এই ছবিটা ঠিক তেমন। ♡`,
+
+`এই ছবিটা একটু অন্যরকম।
+তোমার পাশে ছোট্ট মানুষটার উপস্থিতি
+ছবিটাকে আরও মায়াময় করে তুলেছে।
+এমন সুন্দর মুহূর্তগুলো স্মৃতি হয়ে থাকুক। ♡`
+
+];
+
+let timer;
+
+function openLetter(index){
+ const overlay=document.getElementById("overlay");
+ const writing=document.getElementById("writing");
+ overlay.classList.add("show");
+ writing.textContent="";
+ clearInterval(timer);
+
+ let i=0;
+ const text=letters[index];
+
+ timer=setInterval(()=>{
+  if(i<text.length){
+   writing.textContent+=text.charAt(i);
+   i++;
+  }else{
+   clearInterval(timer);
+  }
+ },100);
+}
+
+function closeLetter(){
+ clearInterval(timer);
+ document.getElementById("overlay").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
+
